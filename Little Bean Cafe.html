@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Little Bean Cafe</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background-image: url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      margin: 0;
+    }
+
+    .header {
+      background-color: rgba(70, 45, 35, 0.85);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+    }
+
+    .menu {
+      background-color: rgba(245, 222, 179, 0.95);
+      text-align: center;
+      padding: 12px;
+    }
+
+    .menu a {
+      color: brown;
+      text-decoration: none;
+      margin: 15px;
+      font-weight: bold;
+    }
+
+    .welcome {
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .products {
+      width: 90%;
+      max-width: 800px;
+      margin: 30px auto;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.92);
+      border-radius: 15px;
+      padding: 20px;
+    }
+
+    .product {
+      background-color: white;
+      border: 2px solid brown;
+      border-radius: 10px;
+      width: 180px;
+      margin: 10px;
+      padding: 15px;
+      display: inline-block;
+      vertical-align: top;
+    }
+
+    .product img {
+      width: 150px;
+      height: 150px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .product h3 {
+      color: brown;
+    }
+
+    .product p {
+      color: darkgreen;
+      font-weight: bold;
+    }
+
+    button {
+      background-color: brown;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 15px;
+      font-weight: bold;
+    }
+
+    .footer {
+      background-color: rgba(70, 45, 35, 0.85);
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+
+    #orderMessage {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background-color: brown;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 8px;
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>Little Bean Cafe</h1>
+  </div>
+
+  <div class="menu">
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#menu">Coffee</a>
+    <a href="#menu">Cake</a>
+  </div>
+
+  <div class="welcome">
+    <h2>Welcome to Little Bean Cafe!</h2>
+    <p>Enjoy warm coffee, tasty cake and sweet treats.</p>
+  </div>
+
+  <div class="products" id="menu">
+    <h2>Our Menu</h2>
+
+    <div class="product">
+      <img src="https://emojicdn.elk.sh/☕" alt="Hot coffee">
+      <h3>Warm Coffee</h3>
+      <p>Price: $4</p>
+      <button onclick="orderItem('Warm Coffee', 4)">Order Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://emojicdn.elk.sh/🥐" alt="Croissant">
+      <h3>Butter Croissant</h3>
+      <p>Price: $3</p>
+      <button onclick="orderItem('Butter Croissant', 3)">Order Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://emojicdn.elk.sh/🍰" alt="Cake">
+      <h3>Strawberry Cake</h3>
+      <p>Price: $5</p>
+      <button onclick="orderItem('Strawberry Cake', 5)">Order Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://emojicdn.elk.sh/🧋" alt="Bubble tea">
+      <h3>Milk Tea</h3>
+      <p>Price: $5</p>
+      <button onclick="orderItem('Milk Tea', 5)">Order Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://emojicdn.elk.sh/🥞" alt="Pancakes">
+      <h3>Fluffy Pancakes</h3>
+      <p>Price: $6</p>
+      <button onclick="orderItem('Fluffy Pancakes', 6)">Order Now</button>
+    </div>
+
+    <div class="product">
+      <img src="https://emojicdn.elk.sh/🍪" alt="Cookies">
+      <h3>Chocolate Cookies</h3>
+      <p>Price: $3</p>
+      <button onclick="orderItem('Chocolate Cookies', 3)">Order Now</button>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Little Bean Cafe</p>
+  </div>
+
+  <div id="orderMessage"></div>
+
+  <script>
+    function orderItem(itemName, price) {
+      var message = document.getElementById("orderMessage");
+      message.innerHTML = itemName + " added to your order - $" + price;
+      message.style.display = "block";
+
+      setTimeout(function() {
+        message.style.display = "none";
+      }, 2000);
+    }
+  </script>
+
+</body>
+</html>
